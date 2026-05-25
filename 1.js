@@ -1,41 +1,54 @@
-// 6. Квадрат числа з виходом
-function task6() {
-    while (true) {
-        let num = prompt("Введіть число (або 'exit' для виходу):");
-        if (num === 'exit') break;
-        alert("Квадрат числа: " + (Number(num) ** 2));
-    }
-}
-
-// 18. Числа від 20 до 50, які діляться на 3, але не на 5
-function task18() {
-    for (let i = 20; i <= 50; i++) {
-        if (i % 3 === 0 && i % 5 !== 0) console.log(i);
-    }
-}
-
-// 20. Сума чисел від 1 до 50, що діляться на 5
-function task20() {
+// Вправа 2. Знайти суму цифр числа, що знаходяться між першою та останньою цифрою.
+function sumMiddleDigits(num) {
+    const strNum = Math.abs(num).toString();
+    if (strNum.length <= 2) return 0; // Немає цифр між першою і останньою
+    
     let sum = 0;
-    for (let i = 1; i <= 50; i++) {
-        if (i % 5 === 0) sum += i;
+    for (let i = 1; i < strNum.length - 1; i++) {
+        sum += parseInt(strNum[i], 10);
     }
-    console.log("Сума:", sum);
+    return sum;
 }
 
-// 28. Чи є число простим
-function task28(n) {
-    for (let i = 2, s = Math.sqrt(n); i <= s; i++)
-        if (n % i === 0) return false;
-    return n > 1;
+// Вправа 3. Вивести всі точні квадрати натуральних чисел, що не перевищують числа N.
+function printPerfectSquares(N) {
+    const squares = [];
+    for (let i = 1; i * i <= N; i++) {
+        squares.push(i * i);
+    }
+    console.log(`Точні квадрати до ${N}:`, squares.join(", "));
 }
 
-// 30. Сума чисел до > 100
-function task30() {
-    let sum = 0, count = 0;
-    while (sum <= 100) {
-        sum += Number(prompt("Введіть число:"));
-        count++;
+// Вправа 6. Квадрат числа з підтвердженням продовження циклу (для виконання у браузері).
+function calculateSquareInteractive() {
+    do {
+        let input = prompt("Введіть число для обчислення його квадрату:");
+        if (input === null) break; // Вихід, якщо натиснуто "Скасувати"
+        
+        let num = parseFloat(input);
+        if (!isNaN(num)) {
+            alert(`Квадрат числа ${num} дорівнює ${num * num}`);
+        } else {
+            alert("Будь ласка, введіть коректне число.");
+        }
+    } while (confirm("Бажаєте продовжити введення?"));
+}
+
+// Вправа 28. Визначити, чи є дане число N простим.
+function isPrime(N) {
+    if (N <= 1) return false;
+    for (let i = 2; i <= Math.sqrt(N); i++) {
+        if (N % i === 0) return false;
     }
-    alert("Введено чисел: " + count);
+    return true;
+}
+
+// Вправа 29. Дано ціле число N (> 1). Знайти найменше ціле число K, при якому 3^K > N.
+function findMinK(N) {
+    if (N <= 1) return 1; 
+    let K = 0;
+    while (Math.pow(3, K) <= N) {
+        K++;
+    }
+    return K;
 }
